@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Isolated vertices give maximal singleton tubes. At zero vertices the component set is empty and the target uses the empty partition and empty tubing conventions.",
+      "clause": "finite-graphs",
+      "conclusion": "The rank bound is the vertex count minus the component count, the same value used by the printed sign and degree.",
+      "definitions": "The nonempty induced connected vertex subsets give the tubes. Maximal such subsets under inclusion are precisely the vertex sets of the connected components.",
+      "dependencies": "Relabelling preserves induced connectedness and inclusions. Mathlib supplies simple graphs and finite subsets.",
+      "hypotheses": "There is no connectedness, chordality or acyclicity restriction on the graph, matching the wording on page 28.",
+      "nonvacuity": "A one vertex graph belongs to the quantified domain and has one connected component, so the zero rank case is attained.",
+      "quantifiers": "Every natural vertex count and every simple graph on the corresponding finite set are quantified universally.",
+      "scope_and_credit": "The all graphs quantifier is from González D’León and Wachs, Conjecture 4.15 of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An upper block with a single lower part keeps that part’s weight. Nonempty covered upper blocks have at least one part, so natural subtraction has the intended value.",
+      "clause": "weighted-refinement",
+      "conclusion": "The admissibility and two refinement inequalities implement exactly the induced weighted partition poset on connected blocks.",
+      "definitions": "The filters impose connectedness, legal weights, pairwise disjointness and coverage. Singleton blocks with weight zero form the bottom.",
+      "dependencies": "Every upper block is nonempty and is covered by its constituent lower blocks, so their count is positive and the natural-number decrement is the stated upper bound.",
+      "hypotheses": "A lower block must lie in an upper block. For each upper block the contained lower blocks cover it, and its weight lies between their total and that total plus their count minus one.",
+      "nonvacuity": "The singleton zero weight partition exists for every graph and refines every admissible partition by the block weight bounds.",
+      "quantifiers": "Admissibility is checked for every entry, every pair of distinct entries and every vertex. Refinement checks every lower and upper block.",
+      "scope_and_credit": "Section 2, pages 8 and 9, gives the weighted block range, refinement inequalities and bottom element used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sole bottom partition receives one at positive recursion depth. In every maximal partition, the total weight is at most the graph rank.",
+      "clause": "mobius-polynomial",
+      "conclusion": "The depth of vertex count plus one suffices by induction on rank, giving the interval Möbius values and their defining polynomial sum.",
+      "definitions": "The bottom incidence value is one, and a nonbottom value is minus the sum below it. Each maximal partition contributes a monomial at its total block weight.",
+      "dependencies": "If weighted refinement does not merge blocks, the weight gap for each block must be zero and the weighted partitions coincide. Strict refinement therefore reduces the number of blocks, so depth one more than the vertex count suffices for equation 2.1.",
+      "hypotheses": "The recurrence runs on the admissible partitions and strict weighted refinement. A strict refinement to a coarser partition strictly reduces the block count.",
+      "nonvacuity": "In the one vertex instance the single partition is maximal with total weight zero, so the Möbius polynomial is the constant one.",
+      "quantifiers": "For each upper partition the recursion sums over its strict lower partitions. The outer polynomial sum ranges over all maximal weighted partitions.",
+      "scope_and_credit": "The polynomial and interval recurrence are from González D’León and Wachs, Section 2, pages 9 through 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty tubing gives the entire polytope. For a one vertex graph it is the only tubing and contributes the constant one.",
+      "clause": "associahedron-face-polynomial",
+      "conclusion": "A family of size j contributes the power obtained by subtracting j from the dimension. Grouping the families by dimension reproduces equation 3.14.",
+      "definitions": "Tubes are connected induced vertex sets. Compatibility permits nesting or disjoint sets with disconnected union. Component tubes are excluded from the proper tubes.",
+      "dependencies": "Carr and Devadoss identify the faces by compatible tube families. For different components the tubes are automatically compatible, and the component product in equation 3.15 gives the disconnected case.",
+      "hypotheses": "The graph building set consists of nonempty connected vertex sets. Its maximal members are the components. The tubing correspondence bounds the size of any family by the polytope dimension.",
+      "nonvacuity": "The empty family is included for each finite graph. For disconnected graphs the componentwise tubing description gives the product face structure.",
+      "quantifiers": "The face sum runs over every finite family of proper tubes whose distinct members are pairwise compatible.",
+      "scope_and_credit": "González D’León and Wachs give equations 3.14 and 3.15. Carr and Devadoss provide the face correspondence used by the finite sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the difference vanishes, its bounded coefficient list is still defined. At rank zero, reflection fixes its sole index.",
+      "clause": "signed-difference-and-symmetry",
+      "conclusion": "Each coefficient at index j equals the coefficient at the rank minus j. The two summands have the same center of symmetry as discussed on page 27.",
+      "definitions": "The signed Möbius term is multiplied by negative one raised to the rank, and the face polynomial is subtracted from it.",
+      "dependencies": "Proposition 2.4 gives symmetry for the Möbius polynomial. The discussion before Theorem 4.14 identifies its center with the center of the h-polynomial, so their difference has the same coefficient symmetry.",
+      "hypotheses": "The total block weight bound and the face dimensions bound the degrees of both summands by the same graph rank.",
+      "nonvacuity": "Reflection compares the two endpoints for every graph of positive rank. It also evaluates at zero in the one vertex instance.",
+      "quantifiers": "The reflection equation is required for each coefficient index between zero and the common rank bound for every graph.",
+      "scope_and_credit": "This is the signed Möbius and face polynomial difference of Conjecture 4.15. Conjecture 4.13 item two compares the Möbius polynomials of two graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero the unique possible peak is zero and both weak order conditions are reflexive. The positivity test still requires the constant coefficient to be greater than zero.",
+      "clause": "unimodality-and-strict-positivity",
+      "conclusion": "Weak monotonicity makes the first and last coefficients minima on their respective sides. Strict positivity of both endpoints therefore gives strict positivity of every coefficient, and the converse holds.",
+      "definitions": "The ascending side uses weakly increasing inequalities and the descending side uses weakly decreasing inequalities. The coefficient comparisons are over the integers.",
+      "dependencies": "The comparison follows equation 4.1 and the strict positivity convention on page 20. The counterexample is supported by the definitions and the page 19 path and forest equalities.",
+      "hypotheses": "The sequence uses the common rank bound. A peak may occur at either endpoint. Weak increase and decrease make positivity at both endpoints equivalent to positivity throughout.",
+      "nonvacuity": "The one-vertex path meets the graph quantifier and has rank zero. Its coefficient at zero vanishes, exhibiting failure of the universal positivity claim.",
+      "quantifiers": "A peak is chosen after each graph is fixed. Two universally quantified coefficient indices test each side, and each index in range is tested for strict positivity.",
+      "scope_and_credit": "González D’León and Wachs posed Conjecture 4.15 and derived path equality. The wider forest equality is credited in references 2 and 3 to Avila, Carrillo and González D’León. Conjecture 4.16 separately asks about log concavity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa18406ae3a242216ce837d391b6750975081a0b56a9c4a7b31d190147d507f1",
+  "repository": "lean4human/L4H-20261211-032337-4C59-WeightedBondMobiusDifferenceUnimodality",
+  "reviewer_operation": "site-review-DnhMKlcgau6UBCXgFeBsdlNlIIawlnf2x-CGMBOQmy4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the graph quantifier and component rank, weighted connected partitions and their refinement, the incidence Möbius polynomial, the graph associahedron face polynomial, the signed palindromic difference, and the bounded unimodality and strict positivity claims. The positive proposition reproduces the conjecture printed on page 28. Page 19 gives path equality and page 20 makes positivity strict, so the one-vertex path gives a complete mathematical counterexample to the proposition.",
+  "source_digest": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695",
+  "target_id": "proposition"
+}

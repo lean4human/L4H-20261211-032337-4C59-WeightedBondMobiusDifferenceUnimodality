@@ -24,6 +24,30 @@
           "value": "该猜想比较任意有限图的加权键莫比乌斯多项式与图结合多面体面数多项式的系数。论文所载的森林等式给出严格正性条款的字面反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree bound is zero for the single vertex graph. Its sole coefficient is zero, so the printed strict assertion fails. Endpoint peaks are permitted, and the zero index is always in range.",
+        "correspondence": {
+          "conclusion": "The proposition requires reflection symmetry and a peak within the rank interval, with weak monotonicity on both sides and strict positivity at every index in the interval.",
+          "correspondence": "The bounded incidence recursion stabilizes by rank. Tubings encode the nonempty faces by codimension, giving the same face polynomial as equation 3.14. Both polynomials therefore use the rank as a common coefficient bound.",
+          "definitions": "Section 2 defines connected weighted partitions, their refinement order and the maximal interval Möbius sum. Section 3.4 defines the graph associahedron and its face polynomial. The target counts its faces by compatible proper tubings.",
+          "hypotheses": "Every finite simple graph can be relabelled on an initial finite ordinal. The target includes disconnected graphs and forests and computes the vertex and component counts from that graph.",
+          "reviewer": "site-review-DnhMKlcgau6UBCXgFeBsdlNlIIawlnf2x-CGMBOQmy4",
+          "scope": "This registration covers the independently stated Conjecture 4.15. The path equality on page 19 yields a complete written disproof at the one-vertex graph under the page 20 positivity convention.",
+          "source_statement": "Conjecture 4.15 on page 28 of arXiv 2608.08692 version 1 asserts unimodality and strictly positive coefficients for the palindromic signed Möbius minus graph associahedron polynomial for every graph."
+        },
+        "dependencies": "Section 2 and equation 2.1 give the weighted refinement and Möbius recursion. The tubing face description of Carr and Devadoss and the component product of equation 3.15 give the face sum of equation 3.14.",
+        "domains": "The vertex count and coefficient indices are natural numbers. The graph is finite and simple. Admissible block weights are natural numbers strictly below their block size, and the polynomials have integer coefficients.",
+        "evidence": {
+          "audit_sha256": "6e1cc7559ebbc6ee8a381c60635e2333e156bdc14256d41fb71a6bbbff680529",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa18406ae3a242216ce837d391b6750975081a0b56a9c4a7b31d190147d507f1"
+        },
+        "nonvacuity": "The one vertex graph lies in the universal domain, its unique weighted partition is both bottom and maximal, and the empty tubing encodes the point face. The strict coefficient test still applies at index zero.",
+        "preparer": "site-publication-faad30e23bfa376fe1b505e3ac2b8964084fd43a",
+        "reviewer": "site-review-DnhMKlcgau6UBCXgFeBsdlNlIIawlnf2x-CGMBOQmy4",
+        "source_sha256": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695",
+        "target_digest": "8b3d085beb841a89c54551623d104214e510cfa44f07e6448387ab011d0ed661"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "faad30e23bfa376fe1b505e3ac2b8964084fd43a",
         "sha256": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b3d085beb841a89c54551623d104214e510cfa44f07e6448387ab011d0ed661"
     }
   }

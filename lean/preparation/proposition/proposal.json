@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite graph with $n$ vertices and $k$ connected components, and set $d=n-k$.",
+      "id": "finite-graphs",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let Block := Finset (Fin n)\n      let WeightedBlock := Block × Fin (n + 1)\n      let WeightedPartition := Finset WeightedBlock\n      let tubes : Finset Block :=\n        Finset.univ.filter fun block =>\n          block.Nonempty ∧ (G.induce (↑block : Set (Fin n))).Connected\n      let components := tubes.filter fun block =>\n        ∀ larger ∈ tubes, block ⊆ larger → larger = block\n      let degreeBound := n - components.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighted bond poset $W\\Pi_G$ consists of partitions of the vertex set into blocks inducing connected subgraphs, with each block $B$ carrying an integer weight in $\\{0,\\ldots,|B|-1\\}$. The order refines the underlying partitions. When an upper block is the union of $\\ell$ lower blocks, its weight minus the sum of their weights must lie in $\\{0,\\ldots,\\ell-1\\}$. The bottom element $\\hat 0$ consists of singleton blocks of weight zero.",
+      "id": "weighted-refinement",
+      "lean_fragment": "      let weightedPartitions : Finset WeightedPartition :=\n        (Finset.univ : Finset WeightedBlock).powerset.filter fun partition =>\n          (∀ entry ∈ partition, entry.1 ∈ tubes ∧ entry.2.val < entry.1.card) ∧\n          (∀ left ∈ partition, ∀ right ∈ partition,\n            left ≠ right → Disjoint left.1 right.1) ∧\n          (∀ vertex : Fin n, ∃ entry ∈ partition, vertex ∈ entry.1)\n      let bottom : WeightedPartition :=\n        Finset.univ.image fun vertex : Fin n => ({vertex}, (0 : Fin (n + 1)))\n      let refines : WeightedPartition → WeightedPartition → Prop :=\n        fun lower upper =>\n          (∀ small ∈ lower, ∃ large ∈ upper, small.1 ⊆ large.1) ∧\n          (∀ large ∈ upper,\n            let parts := lower.filter fun small => small.1 ⊆ large.1\n            let weight := parts.sum fun entry => entry.2.val\n            weight ≤ large.2.val ∧ large.2.val ≤ weight + (parts.card - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighted bond poset $W\\Pi_G$ consists of partitions of the vertex set into blocks inducing connected subgraphs, with each block $B$ carrying an integer weight in $\\{0,\\ldots,|B|-1\\}$. The order refines the underlying partitions. When an upper block is the union of $\\ell$ lower blocks, its weight minus the sum of their weights must lie in $\\{0,\\ldots,\\ell-1\\}$. The bottom element $\\hat 0$ consists of singleton blocks of weight zero. The maximal elements are the weighted partitions whose blocks are the connected components of $G$. With $w(\\pi)$ the total weight and $\\mu_{W\\Pi_G}$ the incidence Möbius function, define\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)} \\mu_{W\\Pi_G}(\\hat 0,\\pi)t^{w(\\pi)}.\n$$",
+      "id": "mobius-polynomial",
+      "lean_fragment": "      let mobius : ℕ → WeightedPartition → ℤ := fun depth =>\n        Nat.rec (motive := fun _ => WeightedPartition → ℤ) (fun _ => 0)\n          (fun _ previous upper =>\n            if upper = bottom then 1\n            else -(weightedPartitions.sum fun lower =>\n              if lower ≠ upper ∧ refines lower upper then previous lower else 0))\n          depth\n      let maximalPartitions :=\n        weightedPartitions.filter fun partition =>\n          ∀ entry ∈ partition, entry.1 ∈ components\n      let mobiusPolynomial : Polynomial ℤ :=\n        maximalPartitions.sum fun partition =>\n          Polynomial.C (mobius (n + 1) partition) *\n            Polynomial.X ^ (partition.sum fun entry => entry.2.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph associahedron $P_G$ is the Minkowski sum of the coordinate simplices on the nonempty vertex sets inducing connected subgraphs of $G$. It has dimension $d=n-k$. With $f_i$ the number of its faces of dimension $i$, the paper uses the simple-polytope convention\n$$\nh_{P_G}(t)=\\sum_{i=0}^d f_i(t-1)^i.\n$$",
+      "id": "associahedron-face-polynomial",
+      "lean_fragment": "      let properTubes := tubes.filter fun block => block ∉ components\n      let tubings := properTubes.powerset.filter fun family =>\n        ∀ left ∈ family, ∀ right ∈ family, left ≠ right →\n          left ⊆ right ∨ right ⊆ left ∨\n            (Disjoint left right ∧ (left ∪ right) ∉ tubes)\n      -- A tubing of size j represents a face of codimension j.\n      let hPolynomial : Polynomial ℤ :=\n        tubings.sum fun family => (Polynomial.X - 1) ^ (degreeBound - family.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite graph with $n$ vertices and $k$ connected components, and set $d=n-k$. The original conjecture asserts that the palindromic polynomial\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)\n$$",
+      "id": "signed-difference-and-symmetry",
+      "lean_fragment": "      let difference := (-1 : Polynomial ℤ) ^ degreeBound * mobiusPolynomial - hPolynomial\n      let coefficient := difference.coeff\n      (∀ j : ℕ, j ≤ degreeBound → coefficient j = coefficient (degreeBound - j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is unimodal and has strictly positive coefficients at every index from $0$ through $d$. Thus, if $D_G(t)=\\sum_{j=0}^d a_jt^j$, it asserts that there is an index $c$ with $0\\le c\\le d$ such that\n$$\n0<a_0\\le \\cdots \\le a_c\\ge \\cdots \\ge a_d>0.\n$$",
+      "id": "unimodality-and-strict-positivity",
+      "lean_fragment": "      (∃ peak : ℕ, peak ≤ degreeBound ∧\n        (∀ i j : ℕ, i ≤ j → j ≤ peak → coefficient i ≤ coefficient j) ∧\n        (∀ i j : ℕ, peak ≤ i → i ≤ j → j ≤ degreeBound → coefficient j ≤ coefficient i)) ∧\n      (∀ j : ℕ, j ≤ degreeBound → 0 < coefficient j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-faad30e23bfa376fe1b505e3ac2b8964084fd43a",
+  "reading": {
+    "en": {
+      "contribution": "The target states the conjecture as printed and checks the coefficients from the constant term through the rank. For the one-vertex path, both polynomials are the constant one. Their zero difference violates strict positivity at the constant term.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs posed Conjecture 4.15 and derived the path graph equality on page 19. They credit N. Avila, S. A. Carrillo and Rafael S. González D’León for the earlier coefficientwise nonnegativity result with equality for forests. Michael P. Carr and Satyan L. Devadoss give the face description by tubings.",
+      "motivation": "The conjecture compares the sign-adjusted Möbius polynomial of a weighted bond poset with the h-polynomial of the same graph’s associahedron. It asks whether the palindromic difference has a unimodal sequence of strictly positive coefficients for every finite graph.",
+      "statement": "Let $G$ be any finite graph with $n$ vertices and $k$ connected components, and set $d=n-k$. The original conjecture asserts that the palindromic polynomial\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)\n$$\nis unimodal and has strictly positive coefficients at every index from $0$ through $d$. Thus, if $D_G(t)=\\sum_{j=0}^d a_jt^j$, it asserts that there is an index $c$ with $0\\le c\\le d$ such that\n$$\n0<a_0\\le \\cdots \\le a_c\\ge \\cdots \\ge a_d>0.\n$$\n\nThe printed strict-positivity assertion has a forest counterexample. For the one-vertex graph $K_1$, the weighted bond poset has a single element and $P_{K_1}$ is a point. Both polynomials are $1$, so $D_{K_1}(t)=0$ and $a_0=0$. The forest equality recorded on page 19 yields the same obstruction for every forest.",
+      "title": "Conjecture 4.15 on unimodality of the weighted bond Möbius difference"
+    },
+    "zh": {
+      "contribution": "冻结目标保留初版猜想的断言，对从常数项到秩的全部系数逐项提出要求。单顶点路径的两个多项式都是常数一，差的常数项为零，因而违反严格正性。",
+      "credit": "Rafael S. González D’León 和 Michelle L. Wachs 提出猜想 4.15，并在第 19 页推出路径图的等式。原文将更一般的逐系数非负性及森林等式归功于 N. Avila、S. A. Carrillo 和 Rafael S. González D’León。以管族描述多面体各面的结果来自 Michael P. Carr 和 Satyan L. Devadoss。",
+      "motivation": "原猜想比较同一有限图的符号修正加权键莫比乌斯多项式及其图结合多面体的 h 多项式，询问对每个有限图，两者的回文差多项式是否单峰且各系数严格为正。",
+      "statement": "设 $G$ 是任意有限图，有 $n$ 个顶点和 $k$ 个连通分量，并令 $d=n-k$。原猜想断言回文多项式\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)\n$$\n是单峰的，且从 $0$ 到 $d$ 的每个系数都严格为正。也就是说，若 $D_G(t)=\\sum_{j=0}^d a_jt^j$，则存在 $0\\le c\\le d$ 使得\n$$\n0<a_0\\le \\cdots \\le a_c\\ge \\cdots \\ge a_d>0.\n$$\n\n按印刷文本的严格正性要求，森林给出反例。对单顶点图 $K_1$，加权键偏序集只有一个元素，$P_{K_1}$ 是一个点。两个多项式均为 $1$，所以 $D_{K_1}(t)=0$ 且 $a_0=0$。第 19 页所记载的森林等式表明，每个森林都有这一障碍。",
+      "title": "关于加权键偏序莫比乌斯多项式之差单峰性的猜想 4.15"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032337-4C59-WeightedBondMobiusDifferenceUnimodality",
+  "review_scope": {
+    "boundary_cases": "The degree bound is zero for the single vertex graph. Its sole coefficient is zero, so the printed strict assertion fails. Endpoint peaks are permitted, and the zero index is always in range.",
+    "correspondence": {
+      "conclusion": "The proposition requires reflection symmetry and a peak within the rank interval, with weak monotonicity on both sides and strict positivity at every index in the interval.",
+      "correspondence": "The bounded incidence recursion stabilizes by rank. Tubings encode the nonempty faces by codimension, giving the same face polynomial as equation 3.14. Both polynomials therefore use the rank as a common coefficient bound.",
+      "definitions": "Section 2 defines connected weighted partitions, their refinement order and the maximal interval Möbius sum. Section 3.4 defines the graph associahedron and its face polynomial. The target counts its faces by compatible proper tubings.",
+      "hypotheses": "Every finite simple graph can be relabelled on an initial finite ordinal. The target includes disconnected graphs and forests and computes the vertex and component counts from that graph.",
+      "reviewer": "site-review-DnhMKlcgau6UBCXgFeBsdlNlIIawlnf2x-CGMBOQmy4",
+      "scope": "This registration covers the independently stated Conjecture 4.15. The path equality on page 19 yields a complete written disproof at the one-vertex graph under the page 20 positivity convention.",
+      "source_statement": "Conjecture 4.15 on page 28 of arXiv 2608.08692 version 1 asserts unimodality and strictly positive coefficients for the palindromic signed Möbius minus graph associahedron polynomial for every graph."
+    },
+    "dependencies": "Section 2 and equation 2.1 give the weighted refinement and Möbius recursion. The tubing face description of Carr and Devadoss and the component product of equation 3.15 give the face sum of equation 3.14.",
+    "domains": "The vertex count and coefficient indices are natural numbers. The graph is finite and simple. Admissible block weights are natural numbers strictly below their block size, and the polynomials have integer coefficients.",
+    "nonvacuity": "The one vertex graph lies in the universal domain, its unique weighted partition is both bottom and maximal, and the empty tubing encodes the point face. The strict coefficient test still applies at index zero.",
+    "preparer": "site-publication-faad30e23bfa376fe1b505e3ac2b8964084fd43a",
+    "reviewer": "site-review-DnhMKlcgau6UBCXgFeBsdlNlIIawlnf2x-CGMBOQmy4",
+    "source_sha256": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695",
+    "target_digest": "8b3d085beb841a89c54551623d104214e510cfa44f07e6448387ab011d0ed661"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Conjecture 4.15 on page 28 of arXiv 2608.08692 version 1 of Weighted bond posets and a new chromatic symmetric function",
+    "path": "README.md",
+    "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed Conjecture 4.15 on page 28. Their path graph equality on page 19 makes the difference identically zero for the one-vertex path, which refutes the strict positivity clause under the page 20 convention. The paper credits N. Avila, S. A. Carrillo and Rafael S. González D’León with the earlier coefficientwise nonnegativity and general forest equality. Michael P. Carr and Satyan L. Devadoss give the face description by tubings.",
+    "revision": "faad30e23bfa376fe1b505e3ac2b8964084fd43a",
+    "sha256": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695"
+  },
+  "source_digest": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695",
+  "sources": {
+    "README.md": {
+      "sha256": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let Block := Finset (Fin n)\n      let WeightedBlock := Block × Fin (n + 1)\n      let WeightedPartition := Finset WeightedBlock\n      let tubes : Finset Block :=\n        Finset.univ.filter fun block =>\n          block.Nonempty ∧ (G.induce (↑block : Set (Fin n))).Connected\n      let components := tubes.filter fun block =>\n        ∀ larger ∈ tubes, block ⊆ larger → larger = block\n      let degreeBound := n - components.card\n      let weightedPartitions : Finset WeightedPartition :=\n        (Finset.univ : Finset WeightedBlock).powerset.filter fun partition =>\n          (∀ entry ∈ partition, entry.1 ∈ tubes ∧ entry.2.val < entry.1.card) ∧\n          (∀ left ∈ partition, ∀ right ∈ partition,\n            left ≠ right → Disjoint left.1 right.1) ∧\n          (∀ vertex : Fin n, ∃ entry ∈ partition, vertex ∈ entry.1)\n      let bottom : WeightedPartition :=\n        Finset.univ.image fun vertex : Fin n => ({vertex}, (0 : Fin (n + 1)))\n      let refines : WeightedPartition → WeightedPartition → Prop :=\n        fun lower upper =>\n          (∀ small ∈ lower, ∃ large ∈ upper, small.1 ⊆ large.1) ∧\n          (∀ large ∈ upper,\n            let parts := lower.filter fun small => small.1 ⊆ large.1\n            let weight := parts.sum fun entry => entry.2.val\n            weight ≤ large.2.val ∧ large.2.val ≤ weight + (parts.card - 1))\n      -- Each strict refinement increases rank, which is at most n.\n      let mobius : ℕ → WeightedPartition → ℤ := fun depth =>\n        Nat.rec (motive := fun _ => WeightedPartition → ℤ) (fun _ => 0)\n          (fun _ previous upper =>\n            if upper = bottom then 1\n            else -(weightedPartitions.sum fun lower =>\n              if lower ≠ upper ∧ refines lower upper then previous lower else 0))\n          depth\n      let maximalPartitions :=\n        weightedPartitions.filter fun partition =>\n          ∀ entry ∈ partition, entry.1 ∈ components\n      let mobiusPolynomial : Polynomial ℤ :=\n        maximalPartitions.sum fun partition =>\n          Polynomial.C (mobius (n + 1) partition) *\n            Polynomial.X ^ (partition.sum fun entry => entry.2.val)\n      let properTubes := tubes.filter fun block => block ∉ components\n      let tubings := properTubes.powerset.filter fun family =>\n        ∀ left ∈ family, ∀ right ∈ family, left ≠ right →\n          left ⊆ right ∨ right ⊆ left ∨\n            (Disjoint left right ∧ (left ∪ right) ∉ tubes)\n      -- A tubing of size j represents a face of codimension j.\n      let hPolynomial : Polynomial ℤ :=\n        tubings.sum fun family => (Polynomial.X - 1) ^ (degreeBound - family.card)\n      let difference := (-1 : Polynomial ℤ) ^ degreeBound * mobiusPolynomial - hPolynomial\n      let coefficient := difference.coeff\n      (∀ j : ℕ, j ≤ degreeBound → coefficient j = coefficient (degreeBound - j)) ∧\n      (∃ peak : ℕ, peak ≤ degreeBound ∧\n        (∀ i j : ℕ, i ≤ j → j ≤ peak → coefficient i ≤ coefficient j) ∧\n        (∀ i j : ℕ, peak ≤ i → i ≤ j → j ≤ degreeBound → coefficient j ≤ coefficient i)) ∧\n      (∀ j : ℕ, j ≤ degreeBound → 0 < coefficient j)\n",
+    "state": "preparing",
+    "target_digest": "8b3d085beb841a89c54551623d104214e510cfa44f07e6448387ab011d0ed661"
+  },
+  "target_id": "proposition"
+}
