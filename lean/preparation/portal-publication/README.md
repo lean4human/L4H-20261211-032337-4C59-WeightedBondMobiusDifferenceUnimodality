@@ -36,3 +36,28 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     h_{P_G}(t)=\sum_{i=0}^d f_i(t-1)^i.
     $$
+
+## Source attribution
+
+Authors: Rafael S. González D’León, Michelle L. Wachs
+
+Location: Conjecture 4.15 on page 28 of arXiv 2608.08692 version 1 of Weighted bond posets and a new chromatic symmetric function
+
+Registration kind: `written-result`
+
+Rafael S. González D’León and Michelle L. Wachs posed Conjecture 4.15 on page 28. Their path graph equality on page 19 makes the difference identically zero for the one-vertex path, which refutes the strict positivity clause under the page 20 convention. The paper credits N. Avila, S. A. Carrillo and Rafael S. González D’León with the earlier coefficientwise nonnegativity and general forest equality. Michael P. Carr and Satyan L. Devadoss give the face description by tubings.
+
+Previous manuscript commit: `4fdf767d90a003a466d113e42c567f56af921f4d`
+
+## 中文题面
+
+设 $G$ 是任意有限图，有 $n$ 个顶点和 $k$ 个连通分量，并令 $d=n-k$。原猜想断言回文多项式
+$$
+D_G(t)=(-1)^{n-k}\mu_G(t)-h_{P_G}(t)
+$$
+是单峰的，且从 $0$ 到 $d$ 的每个系数都严格为正。也就是说，若 $D_G(t)=\sum_{j=0}^d a_jt^j$，则存在 $0\le c\le d$ 使得
+$$
+0<a_0\le \cdots \le a_c\ge \cdots \ge a_d>0.
+$$
+
+按印刷文本的严格正性要求，森林给出反例。对单顶点图 $K_1$，加权键偏序集只有一个元素，$P_{K_1}$ 是一个点。两个多项式均为 $1$，所以 $D_{K_1}(t)=0$ 且 $a_0=0$。第 19 页所记载的森林等式表明，每个森林都有这一障碍。
