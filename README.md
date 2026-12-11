@@ -1,3 +1,36 @@
+# Conjecture 4.15 on unimodality of the weighted bond Möbius difference
+
+## Original statement
+
+Let $G$ be any finite graph with $n$ vertices and $k$ connected components, and set $d=n-k$. The original conjecture asserts that the palindromic polynomial
+$$
+D_G(t)=(-1)^{n-k}\mu_G(t)-h_{P_G}(t)
+$$
+is unimodal and has strictly positive coefficients at every index from $0$ through $d$. Thus, if $D_G(t)=\sum_{j=0}^d a_jt^j$, it asserts that there is an index $c$ with $0\le c\le d$ such that
+$$
+0<a_0\le \cdots \le a_c\ge \cdots \ge a_d>0.
+$$
+
+The printed strict-positivity assertion has a forest counterexample. For the one-vertex graph $K_1$, the weighted bond poset has a single element and $P_{K_1}$ is a point. Both polynomials are $1$, so $D_{K_1}(t)=0$ and $a_0=0$. The forest equality recorded on page 19 yields the same obstruction for every forest.
+
+## Source or original work
+
+Rafael S. González D’León and Michelle L. Wachs, Weighted bond posets and a new chromatic symmetric function, arXiv 2608.08692 version 1, 2026, Conjecture 4.15 on page 28.
+
+## Definitions and assumptions
+
+The weighted bond poset $W\Pi_G$ consists of partitions of the vertex set into blocks inducing connected subgraphs, with each block $B$ carrying an integer weight in $\{0,\ldots,|B|-1\}$. The order refines the underlying partitions. When an upper block is the union of $\ell$ lower blocks, its weight minus the sum of their weights must lie in $\{0,\ldots,\ell-1\}$. The bottom element $\hat 0$ consists of singleton blocks of weight zero. The maximal elements are the weighted partitions whose blocks are the connected components of $G$. With $w(\pi)$ the total weight and $\mu_{W\Pi_G}$ the incidence Möbius function, define
+$$
+\mu_G(t)=\sum_{\pi\in\operatorname{Max}(W\Pi_G)} \mu_{W\Pi_G}(\hat 0,\pi)t^{w(\pi)}.
+$$
+
+The graph associahedron $P_G$ is the Minkowski sum of the coordinate simplices on the nonempty vertex sets inducing connected subgraphs of $G$. It has dimension $d=n-k$. With $f_i$ the number of its faces of dimension $i$, the paper uses the simple-polytope convention
+$$
+h_{P_G}(t)=\sum_{i=0}^d f_i(t-1)^i.
+$$
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
