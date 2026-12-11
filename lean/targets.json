@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $G$ be any finite graph with $n$ vertices and $k$ connected components, and set $d=n-k$. The original conjecture asserts that the palindromic polynomial\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)\n$$\nis unimodal and has strictly positive coefficients at every index from $0$ through $d$. Thus, if $D_G(t)=\\sum_{j=0}^d a_jt^j$, it asserts that there is an index $c$ with $0\\le c\\le d$ such that\n$$\n0<a_0\\le \\cdots \\le a_c\\ge \\cdots \\ge a_d>0.\n$$\n\nThe printed strict-positivity assertion has a forest counterexample. For the one-vertex graph $K_1$, the weighted bond poset has a single element and $P_{K_1}$ is a point. Both polynomials are $1$, so $D_{K_1}(t)=0$ and $a_0=0$. The forest equality recorded on page 19 yields the same obstruction for every forest.",
@@ -31,9 +31,9 @@
         ],
         "locator": "Conjecture 4.15 on page 28 of arXiv 2608.08692 version 1 of Weighted bond posets and a new chromatic symmetric function",
         "path": "README.md",
-        "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture. They credit N. Avila, S. A. Carrillo and Rafael S. González D’León for the earlier coefficientwise nonnegativity result with equality for forests. Michael P. Carr and Satyan L. Devadoss give the face description underlying the tubing formula.",
-        "revision": "4fdf767d90a003a466d113e42c567f56af921f4d",
-        "sha256": "d6faa0bda8f5f6054e9a5c53b15f5711ea8661c1c361e105503bb64161126e94"
+        "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed Conjecture 4.15 on page 28. Their path graph equality on page 19 makes the difference identically zero for the one-vertex path, which refutes the strict positivity clause under the page 20 convention. The paper credits N. Avila, S. A. Carrillo and Rafael S. González D’León with the earlier coefficientwise nonnegativity and general forest equality. Michael P. Carr and Satyan L. Devadoss give the face description by tubings.",
+        "revision": "faad30e23bfa376fe1b505e3ac2b8964084fd43a",
+        "sha256": "dff4ef638854665c566a5808ef93e5a5c11bfbe46947856d49998c6221693695"
       },
       "state": "preparing",
       "target_digest": "8b3d085beb841a89c54551623d104214e510cfa44f07e6448387ab011d0ed661"
