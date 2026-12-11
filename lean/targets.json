@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032337-4C59-WeightedBondMobiusDifferenceUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite graph with $n$ vertices and $k$ connected components, and set $d=n-k$. The original conjecture asserts that the palindromic polynomial\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)\n$$\nis unimodal and has strictly positive coefficients at every index from $0$ through $d$. Thus, if $D_G(t)=\\sum_{j=0}^d a_jt^j$, it asserts that there is an index $c$ with $0\\le c\\le d$ such that\n$$\n0<a_0\\le \\cdots \\le a_c\\ge \\cdots \\ge a_d>0.\n$$\n\nThe printed strict-positivity assertion has a forest counterexample. For the one-vertex graph $K_1$, the weighted bond poset has a single element and $P_{K_1}$ is a point. Both polynomials are $1$, so $D_{K_1}(t)=0$ and $a_0=0$. The forest equality recorded on page 19 yields the same obstruction for every forest.",
+          "title": "Conjecture 4.15 on unimodality of the weighted bond Möbius difference",
+          "value": "This conjecture compares the coefficients of a weighted bond Möbius polynomial and a graph associahedron face polynomial for arbitrary finite graphs. The recorded forest equality supplies a counterexample to its literal strict positivity clause."
+        },
+        "zh": {
+          "statement": "设 $G$ 是任意有限图，有 $n$ 个顶点和 $k$ 个连通分量，并令 $d=n-k$。原猜想断言回文多项式\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)\n$$\n是单峰的，且从 $0$ 到 $d$ 的每个系数都严格为正。也就是说，若 $D_G(t)=\\sum_{j=0}^d a_jt^j$，则存在 $0\\le c\\le d$ 使得\n$$\n0<a_0\\le \\cdots \\le a_c\\ge \\cdots \\ge a_d>0.\n$$\n\n按印刷文本的严格正性要求，森林给出反例。对单顶点图 $K_1$，加权键偏序集只有一个元素，$P_{K_1}$ 是一个点。两个多项式均为 $1$，所以 $D_{K_1}(t)=0$ 且 $a_0=0$。第 19 页所记载的森林等式表明，每个森林都有这一障碍。",
+          "title": "关于加权键偏序莫比乌斯多项式之差单峰性的猜想 4.15",
+          "value": "该猜想比较任意有限图的加权键莫比乌斯多项式与图结合多面体面数多项式的系数。论文所载的森林等式给出严格正性条款的字面反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Conjecture 4.15 on page 28 of arXiv 2608.08692 version 1 of Weighted bond posets and a new chromatic symmetric function",
+        "path": "README.md",
+        "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture. They credit N. Avila, S. A. Carrillo and Rafael S. González D’León for the earlier coefficientwise nonnegativity result with equality for forests. Michael P. Carr and Satyan L. Devadoss give the face description underlying the tubing formula.",
+        "revision": "4fdf767d90a003a466d113e42c567f56af921f4d",
+        "sha256": "d6faa0bda8f5f6054e9a5c53b15f5711ea8661c1c361e105503bb64161126e94"
+      },
+      "state": "preparing",
+      "target_digest": "8b3d085beb841a89c54551623d104214e510cfa44f07e6448387ab011d0ed661"
+    }
+  }
 }
